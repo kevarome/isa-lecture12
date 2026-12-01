@@ -12,7 +12,6 @@
     <header class="topbar">
       <div class="topbar-content">
         <span class="brand"><span class="brand-icon" aria-hidden="true"></span> Patient Directory</span>
-        <span class="demo-label">Demo data</span>
       </div>
     </header>
 
@@ -22,32 +21,20 @@
         <p>Find a patient’s ID and date of birth using their full name.</p>
       </div>
 
-      <div class="layout">
-        <div class="lookup">
-          <form id="lookup-form" action="/api/patients/lookup" method="post" class="card search">
-            <label for="name">Patient full name</label>
-            <div class="search-controls">
-              <input id="name" name="name" type="search" placeholder="e.g. Sara Brown" autocomplete="off" maxlength="100" required>
-              <button type="submit" class="search-button">Find patient</button>
-            </div>
-          </form>
+      <div class="lookup">
+        <form id="lookup-form" action="/api/patients/lookup" method="post" class="card search">
+          <label for="name">Patient full name</label>
+          <div class="search-controls">
+            <input id="name" name="name" type="search" placeholder="e.g. Sara Brown" autocomplete="off" maxlength="100" required>
+            <button type="submit" class="search-button">Find patient</button>
+          </div>
+        </form>
 
-          <section class="card results" aria-labelledby="result-title">
-            <h2 id="result-title">Search results</h2>
-            <p id="lookup-status" role="status">Enter a name to see matching records.</p>
-            <div id="records"></div>
-          </section>
-        </div>
-
-        <aside class="samples" aria-labelledby="sample-title">
-          <h2 id="sample-title">Sample patients</h2>
-          <p>Select a name to fill the search field.</p>
-          <ul id="sample-names">
-            <li><button type="button">Sara Brown</button></li>
-            <li><button type="button">John Smith</button></li>
-            <li><button type="button">Jack Ma</button></li>
-          </ul>
-        </aside>
+        <section class="card results" aria-labelledby="result-title">
+          <h2 id="result-title">Search results</h2>
+          <p id="lookup-status" role="status">Enter a name to see matching records.</p>
+          <div id="records"></div>
+        </section>
       </div>
     </main>
 

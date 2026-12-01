@@ -5,13 +5,6 @@ const status = document.querySelector('#lookup-status');
 const records = document.querySelector('#records');
 const template = document.querySelector('#record-template');
 
-for (const button of document.querySelectorAll('#sample-names button')) {
-  button.addEventListener('click', () => {
-    nameInput.value = button.textContent.trim();
-    nameInput.focus();
-  });
-}
-
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submitButton.disabled) return;
