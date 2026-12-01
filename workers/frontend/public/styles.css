@@ -1,0 +1,206 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #122c28;
+  background: #f4f8f7;
+  --ink: #122c28;
+  --muted: #49645d;
+  --line: #d5e2de;
+  --primary: #0b6153;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.topbar {
+  background: #103630;
+  color: #f2fffa;
+}
+
+.topbar-content, main {
+  width: min(100% - 3rem, 64rem);
+  margin-inline: auto;
+}
+
+.topbar-content {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 0.65rem;
+  align-items: center;
+  font-weight: 650;
+}
+
+.brand-icon {
+  position: relative;
+  width: 1.8rem;
+  height: 1.8rem;
+  flex: none;
+  border-radius: 0.5rem;
+  background: #c2ecdc;
+}
+
+.brand-icon::before, .brand-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 0.125rem;
+  background: #103630;
+}
+
+.brand-icon::before { width: 0.875rem; height: 0.1875rem; }
+.brand-icon::after { width: 0.1875rem; height: 0.875rem; }
+
+.demo-label {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid #5f877c;
+  border-radius: 999px;
+  color: #daf3e9;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+main { padding-block: clamp(2.25rem, 7vw, 4.75rem); }
+
+.intro { margin-bottom: 2rem; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+}
+
+h2 { font-size: 1.125rem; }
+
+p { color: var(--muted); line-height: 1.55; }
+
+.intro p { margin-top: 0.9rem; font-size: 1.1rem; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.lookup { display: grid; gap: 1.25rem; }
+
+.card, .samples {
+  padding: clamp(1.125rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.card {
+  background: #fff;
+  box-shadow: 0 0.25rem 0.75rem #122c2808;
+}
+
+.search { border-top: 0.1875rem solid var(--primary); }
+
+label { display: block; margin-bottom: 0.625rem; font-weight: 650; }
+
+.search-controls { display: flex; gap: 0.65rem; }
+
+button, input { font: inherit; }
+
+input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 3rem;
+  padding-inline: 0.875rem;
+  border: 1px solid #a3b9b1;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+input::placeholder { color: #59716a; }
+
+button { cursor: pointer; }
+
+button:focus-visible, input:focus-visible {
+  outline: 0.1875rem solid #14816f;
+  outline-offset: 0.1875rem;
+}
+
+.search-button {
+  min-height: 3rem;
+  padding-inline: 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.search-button:hover { background: #084e43; }
+.search-button:disabled { cursor: wait; opacity: 0.7; }
+
+.results { min-height: 9rem; }
+#lookup-status { margin-top: 0.5rem; }
+
+.record {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: #f7fbf9;
+}
+
+.record h3 { overflow-wrap: anywhere; }
+
+.record dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.25rem;
+  margin: 0.85rem 0 0;
+}
+
+.record dt { color: var(--muted); font-size: 0.875rem; }
+.record dd { margin: 0.2rem 0 0; font-variant-numeric: tabular-nums; }
+
+.samples { background: #e8f4ee; }
+.samples p { margin-top: 0.4rem; }
+
+.samples ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 1.1rem 0 0;
+  list-style: none;
+}
+
+.samples button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c9ddd4;
+  border-radius: 0.5rem;
+  background: #f7fcf9;
+  color: #155247;
+  text-align: left;
+}
+
+.samples button:hover { background: #d5eee2; }
+
+@media (max-width: 42rem) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 25rem) {
+  .topbar-content, main { width: calc(100% - 2rem); }
+  .search-controls { flex-direction: column; }
+  .search-controls input { flex-basis: auto; }
+}

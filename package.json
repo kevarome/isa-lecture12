@@ -1,0 +1,16 @@
+{
+  "name": "isa-lecture12-patient-lookup",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config workers/frontend/wrangler.jsonc --config workers/data/wrangler.jsonc --persist-to .wrangler/state",
+    "db:migrate:local": "wrangler d1 migrations apply PATIENTS_DB --local --config workers/data/wrangler.jsonc --persist-to .wrangler/state",
+    "db:migrate:remote": "wrangler d1 migrations apply PATIENTS_DB --remote --config workers/data/wrangler.jsonc",
+    "deploy:data": "wrangler deploy --config workers/data/wrangler.jsonc",
+    "deploy:frontend": "wrangler deploy --config workers/frontend/wrangler.jsonc",
+    "deploy": "npm run deploy:data && npm run db:migrate:remote && npm run deploy:frontend"
+  },
+  "devDependencies": {
+    "wrangler": "4.164.0"
+  }
+}
